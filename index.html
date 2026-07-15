@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>DeliveTech - App Modelo 7mo Año</title>
+</head>
+<body>
+
+  <section id="login" class="pantalla-app">
+    <div class="login-contenedor">
+      <div class="login-logo">⚡ DeliveTech</div>
+      <p class="login-subtitulo">El delivery oficial de la Escuela Técnica</p>
+      
+      <form class="login-form" action="#home" method="GET">
+        <div class="input-grupo">
+          <label for="usuario">Usuario / Legajo</label>
+          <input type="text" id="usuario" placeholder="Ej: tecnico42" required>
+        </div>
+        <div class="input-grupo">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-principal">Iniciar Sesión</button>
+      </form>
+    </div>
+  </section>
+
+
+  <section id="home" class="pantalla-app">
+    <header class="app-header">
+      <div class="brand-logo">⚡ DeliveTech</div>
+      <div class="user-location">📍 Escuela Técnica</div>
+    </header>
+
+    <main class="app-main">
+      <section class="banner-promo">
+        <h2>¡Bajón de Viernes! 🍔</h2>
+        <p>20% de descuento en el Combo Técnico usando el código base.</p>
+      </section>
+
+      <section>
+        <div class="contenedor-categorias">
+          <div class="categoria-chip categoria-activa">🔥 Populares</div>
+          <div class="categoria-chip">🍔 Hamburguesas</div>
+          <div class="categoria-chip">🍕 Pizzas</div>
+          <div class="categoria-chip">🍟 Guarniciones</div>
+          <div class="categoria-chip">🥤 Bebidas</div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="seccion-titulo">Menú Destacado</h3>
+        <div class="lista-productos">
+          
+          <article class="card-producto">
+            <a href="#producto-detalle" class="card-link">
+              <img class="card-imagen" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&auto=format&fit=crop&q=60" alt="Combo Hamburguesa">
+              <div class="card-info">
+                <div class="card-header-info">
+                  <h4 class="producto-titulo">Combo Técnico Inmutable</h4>
+                  <span class="producto-precio">$4500</span>
+                </div>
+                <p class="producto-desc">Hamburguesa doble carne smash, queso cheddar derretido y una porción generosa de papas fritas elásticas.</p>
+              </div>
+            </a>
+            <div class="card-footer">
+              <a href="#carrito" class="btn-agregar">Agregar al Pedido</a>
+            </div>
+          </article>
+
+          <article class="card-producto">
+            <a href="#producto-detalle" class="card-link">
+              <img class="card-imagen" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500&auto=format&fit=crop&q=60" alt="Pizza Muzarela">
+              <div class="card-info">
+                <div class="card-header-info">
+                  <h4 class="producto-titulo">Pizza Flexbox Especial</h4>
+                  <span class="producto-precio">$5200</span>
+                </div>
+                <p class="producto-desc">Muzarela premium distribuidora de espacio, salsa de tomate nativa y aceitunas alineadas al centro.</p>
+              </div>
+            </a>
+            <div class="card-footer">
+              <a href="#carrito" class="btn-agregar">Agregar al Pedido</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </main>
+
+    <nav class="app-nav-inferior">
+      <a href="#home" class="nav-link nav-link-activo">
+        <span class="nav-icono">🏠</span>
+        <span>Inicio</span>
+      </a>
+      <a href="#home" class="nav-link">
+        <span class="nav-icono">🔍</span>
+        <span>Buscar</span>
+      </a>
+      <a href="#carrito" class="nav-link">
+        <div class="badge-contenedor">
+          <span class="nav-icono">🛒</span>
+          <span class="badge-contador">2</span>
+        </div>
+        <span>Mi Pedido</span>
+      </a>
+    </nav>
+  </section>
+
+
+  <section id="producto-detalle" class="pantalla-app">
+    <header class="app-header">
+      <a href="#home" class="btn-volver">← Atrás</a>
+      <div class="brand-logo-chico">⚡ DeliveTech</div>
+      <div></div>
+    </header>
+
+    <main class="app-main no-gap">
+      <div class="detalle-imagen-contenedor">
+        <img class="detalle-imagen" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&auto=format&fit=crop&q=60" alt="Combo Hamburguesa">
+      </div>
+
+      <div class="detalle-cuerpo">
+        <div class="detalle-encabezado">
+          <h2 class="detalle-titulo">Combo Técnico Inmutable</h2>
+          <span class="detalle-precio">$4500</span>
+        </div>
+        
+        <p class="detalle-desc">
+          Nuestra hamburguesa insignia para desarrollo ágil. Doble medallón de carne smash de 120g, queso cheddar derretido bajo el modelo de cascada y una porción generosa de papas fritas elásticas sin margen de error.
+        </p>
+
+        <h4 class="seccion-subtitulo">Personalizá tu Debugging</h4>
+        <div class="opciones-lista">
+          <label class="opcion-item">
+            <input type="checkbox" checked> Doble Queso Cheddar (+$500)
+          </label>
+          <label class="opcion-item">
+            <input type="checkbox"> Agregar Bacon Crujiente (+$600)
+          </label>
+          <label class="opcion-item">
+            <input type="checkbox"> Sin Cebolla
+          </label>
+        </div>
+
+        <div class="cantidad-selector">
+          <button class="btn-cantidad">-</button>
+          <span class="cantidad-numero">1</span>
+          <button class="btn-cantidad">+</button>
+        </div>
+
+        <a href="#carrito" class="btn-principal margin-top-auto">Agregar al Pedido ($4500)</a>
+      </div>
+    </main>
+  </section>
+
+
+  <section id="carrito" class="pantalla-app">
+    <header class="app-header">
+      <div class="brand-logo">⚡ Mi Pedido</div>
+      <a href="#home" class="btn-volver-home">Seguir Comprando</a>
+    </header>
+
+    <main class="app-main">
+      <div class="carrito-vacio-mensaje hidden">
+        <span class="carrito-icono-vacio">🛒</span>
+        <p>Tu carrito está vacío. ¡Compilá algún antojo!</p>
+      </div>
+
+      <div class="carrito-items-lista">
+        <article class="carrito-item">
+          <img class="carrito-item-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=100&auto=format&fit=crop&q=60" alt="">
+          <div class="carrito-item-info">
+            <h5>Combo Técnico Inmutable</h5>
+            <p class="carrito-item-sub">Doble Cheddar</p>
+            <span class="carrito-item-precio">$4500</span>
+          </div>
+          <div class="carrito-item-acciones">
+            <button class="btn-eliminar">🗑️</button>
+          </div>
+        </article>
+
+        <article class="carrito-item">
+          <img class="carrito-item-img" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=100&auto=format&fit=crop&q=60" alt="">
+          <div class="carrito-item-info">
+            <h5>Pizza Flexbox Especial</h5>
+            <p class="carrito-item-sub">Común</p>
+            <span class="carrito-item-precio">$5200</span>
+          </div>
+          <div class="carrito-item-acciones">
+            <button class="btn-eliminar">🗑️</button>
+          </div>
+        </article>
+      </div>
+
+      <section class="resumen-pago">
+        <h4 class="seccion-subtitulo">Resumen del Ticket</h4>
+        <div class="resumen-fila">
+          <span>Subtotal</span>
+          <span>$9700</span>
+        </div>
+        <div class="resumen-fila">
+          <span>Envío (Escuela)</span>
+          <span class="color-exito">Gratis</span>
+        </div>
+        <hr class="divisor">
+        <div class="resumen-fila total">
+          <span>Total</span>
+          <span>$9700</span>
+        </div>
+      </section>
+
+      <section class="metodos-pago">
+        <h4 class="seccion-subtitulo">Método de Pago</h4>
+        <div class="pagos-opciones">
+          <label class="pago-radio">
+            <input type="radio" name="pago" checked> 💵 Efectivo / Contraentrega
+          </label>
+          <label class="pago-radio">
+            <input type="radio" name="pago"> 📱 Transferencia (Alias)
+          </label>
+        </div>
+      </section>
+
+      <a href="#home" class="btn-principal" style="background-color: #2ed573;">🚀 Confirmar y Enviar Pedido</a>
+    </main>
+
+    <nav class="app-nav-inferior">
+      <a href="#home" class="nav-link">
+        <span class="nav-icono">🏠</span>
+        <span>Inicio</span>
+      </a>
+      <a href="#home" class="nav-link">
+        <span class="nav-icono">🔍</span>
+        <span>Buscar</span>
+      </a>
+      <a href="#carrito" class="nav-link nav-link-activo">
+        <div class="badge-contenedor">
+          <span class="nav-icono">🛒</span>
+          <span class="badge-contador">2</span>
+        </div>
+        <span>Mi Pedido</span>
+      </a>
+    </nav>
+  </section>
+
+  <!-- ==========================================================================
+     PANTALLA 5: PANEL DE ADMINISTRACIÓN / COCINA (#admin)
+     ========================================================================== -->
+  <section id="admin" class="pantalla-app">
+    <header class="app-header">
+      <div class="brand-logo">⚡ Control Cocina</div>
+      <a href="#login" class="btn-volver">Cerrar Sesión</a>
+    </header>
+
+    <main class="app-main">
+      <section class="banner-promo" style="background: linear-gradient(135deg, #2f3542, #747d8c);">
+        <h2>Panel de Control</h2>
+        <p>Monitoreo de pedidos activos y despacho de la cocina.</p>
+      </section>
+
+      <div class="admin-filtros">
+        <span class="chip-filtro activo">Pendientes</span>
+        <span class="chip-filtro">En Curso</span>
+        <span class="chip-filtro">Entregados</span>
+      </div>
+
+      <section>
+        <h3 class="seccion-titulo">Pedidos Recibidos</h3>
+        
+        <div class="lista-pedidos-admin">
+          
+          <!-- Tarjeta de Pedido Ejemplo 1 (Pendiente) -->
+          <article class="card-pedido-admin estado-pendiente">
+            <div class="pedido-admin-cabecera">
+              <span class="pedido-nro">Pedido #1024</span>
+              <span class="pedido-tiempo">Hace 2 min</span>
+            </div>
+            
+            <div class="pedido-admin-detalle">
+              <p><strong>Usuario:</strong> alumno_tecnico</p>
+              <p><strong>Detalle:</strong> 1x Combo Técnico Inmutable (Doble Queso), 1x Papas Border-Box</p>
+              <p class="pedido-total">Total: $6800</p>
+            </div>
+
+            <div class="pedido-admin-acciones">
+              <button class="btn-accion btn-aceptar">Aceptar Pedido</button>
+              <button class="btn-accion btn-cancelar">Rechazar</button>
+            </div>
+          </article>
+
+          <!-- Tarjeta de Pedido Ejemplo 2 (En preparación) -->
+          <article class="card-pedido-admin estado-progreso">
+            <div class="pedido-admin-cabecera">
+              <span class="pedido-nro">Pedido #1023</span>
+              <span class="pedido-tiempo">Hace 15 min</span>
+            </div>
+            
+            <div class="pedido-admin-detalle">
+              <p><strong>Usuario:</strong> profe_analia</p>
+              <p><strong>Detalle:</strong> 1x Pizza Flexbox Especial</p>
+              <p class="pedido-total">Total: $5200</p>
+            </div>
+
+            <div class="pedido-admin-acciones">
+              <button class="btn-accion btn-entregar">Marcar como Entregado</button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </main>
+  </section>
+
+</body>
+</html>

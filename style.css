@@ -1,0 +1,699 @@
+/* ==========================================================================
+   1. RESET UNIVERSAL (Modelo de Cajas)
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==========================================================================
+   2. VARIABLES CSS (Design System / Identidad de la App)
+   ========================================================================== */
+:root {
+  --color-marca: #ec1628;        /* Rojo principal */
+  --color-secundario: #ffa502;   /* Amarillo/Naranja */
+  --color-fondo: #f1f2f6;        /* Gris claro para el fondo */
+  --color-superficie: #ffffff;   /* Blanco para tarjetas */
+  --color-texto: #2f3542;        /* Gris oscuro */
+  --color-texto-mutado: #747d8c; /* Gris medio */
+  
+  --fuente-app: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --radio-tarjeta: 1rem;         
+  --radio-boton: 0.5rem;         
+  --gap-estandar: 1rem;          
+}
+
+/* ==========================================================================
+   3. ESTRUCTURA GLOBAL DEL CELULAR Y SISTEMA DE PANTALLAS (CSS ROUTING)
+   ========================================================================== */
+body {
+  font-family: var(--fuente-app);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.4;
+  min-height: 100vh;
+}
+
+/* Definimos la app como un contenedor de celular flotando en pantallas grandes */
+.pantalla-app {
+  display: none; /* Ocultamos todas por defecto */
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background-color: var(--color-fondo);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  
+  flex-direction: column;
+  position: relative;
+}
+
+/* TRUCO CSS: Si no hay hash seleccionado, mostramos la pantalla de Login */
+.pantalla-app:first-of-type {
+  display: flex;
+}
+
+/* Cuando una pantalla específica es llamada por el enlace (#home, #carrito, etc.) */
+.pantalla-app:target {
+  display: flex;
+}
+
+/* Y ocultamos el primer elemento (login) si otra pantalla se vuelve activa */
+body:has(:target) #login {
+  display: none;
+}
+
+/* ==========================================================================
+   4. ENCABEZADO (Header)
+   ========================================================================== */
+.app-header {
+  background-color: var(--color-superficie);
+  padding: 1rem;
+  border-bottom: 1px solid #e4e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--color-marca);
+}
+
+.brand-logo-chico {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--color-marca);
+}
+
+.user-location {
+  font-size: 0.85rem;
+  color: var(--color-texto-mutado);
+  font-weight: 500;
+}
+
+.btn-volver, .btn-volver-home {
+  text-decoration: none;
+  font-size: 0.9rem;
+  color: var(--color-marca);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   5. CONTENEDOR PRINCIPAL (Main Scrollable)
+   ========================================================================== */
+.app-main {
+  flex: 1; 
+  padding: var(--gap-estandar);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; 
+  overflow-y: auto;
+  margin-bottom: 70px; /* Espacio para que no lo tape la barra inferior */
+}
+
+.no-gap {
+  gap: 0;
+  padding: 0;
+}
+
+/* Componente: Banner de Promoción */
+.banner-promo {
+  background: linear-gradient(135deg, var(--color-marca), var(--color-secundario));
+  color: white;
+  padding: 1.25rem;
+  border-radius: var(--radio-tarjeta);
+}
+
+.banner-promo h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.banner-promo p {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.seccion-titulo {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.seccion-subtitulo {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 1rem 0 0.5rem 0;
+}
+
+/* ==========================================================================
+   6. CATEGORÍAS (Scroll Horizontal)
+   ========================================================================== */
+.contenedor-categorias {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto; 
+  padding-bottom: 0.5rem;
+  scrollbar-width: none; 
+}
+
+.contenedor-categorias::-webkit-scrollbar {
+  display: none; 
+}
+
+.categoria-chip {
+  background-color: var(--color-superficie);
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap; 
+  border: 1px solid #e4e7eb;
+}
+
+.categoria-activa {
+  background-color: var(--color-marca);
+  color: white;
+  border-color: var(--color-marca);
+}
+
+/* ==========================================================================
+   7. GRILLA Y CARDS DE PRODUCTOS
+   ========================================================================== */
+.lista-productos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-estandar);
+}
+
+.card-producto {
+  background-color: var(--color-superficie);
+  border-radius: var(--radio-tarjeta);
+  border: 1px solid #e4e7eb;
+  overflow: hidden; 
+  box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.card-imagen {
+  width: 100%;
+  height: 160px;
+  object-fit: cover; 
+}
+
+.card-info {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.card-header-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.producto-titulo {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.producto-precio {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--color-marca);
+}
+
+.producto-desc {
+  font-size: 0.85rem;
+  color: var(--color-texto-mutado);
+}
+
+.card-footer {
+  padding: 0 1rem 1rem 1rem;
+  display: flex;
+}
+
+/* Botones */
+.btn-agregar, .btn-principal {
+  display: block;
+  font-family: inherit;
+  background-color: var(--color-marca);
+  color: white;
+  border: none;
+  padding: 0.75rem;
+  border-radius: var(--radio-boton);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  width: 100%;
+}
+
+.btn-principal {
+  padding: 1rem;
+  font-size: 1rem;
+  box-shadow: 0 4px 10px rgba(236, 22, 40, 0.2);
+}
+
+/* ==========================================================================
+   8. NUEVA PANTALLA: LOGIN STYLE
+   ========================================================================== */
+#login {
+  background-color: var(--color-superficie);
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.login-contenedor {
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+}
+
+.login-logo {
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: var(--color-marca);
+  margin-bottom: 0.5rem;
+}
+
+.login-subtitulo {
+  font-size: 0.95rem;
+  color: var(--color-texto-mutado);
+  margin-bottom: 2rem;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.input-grupo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.input-grupo label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.input-grupo input {
+  width: 100%;
+  padding: 0.85rem;
+  border-radius: var(--radio-boton);
+  border: 1px solid #e4e7eb;
+  font-size: 1rem;
+  outline: none;
+}
+
+.input-grupo input:focus {
+  border-color: var(--color-marca);
+}
+
+/* ==========================================================================
+   9. NUEVA PANTALLA: DETALLE DE PRODUCTO
+   ========================================================================== */
+.detalle-imagen-contenedor {
+  width: 100%;
+  height: 250px;
+  position: relative;
+}
+
+.detalle-imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detalle-cuerpo {
+  background-color: var(--color-superficie);
+  border-top-left-radius: 1.5rem;
+  border-top-right-radius: 1.5rem;
+  margin-top: -1.5rem;
+  position: relative;
+  z-index: 10;
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.detalle-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.detalle-titulo {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.detalle-precio {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--color-marca);
+}
+
+.detalle-desc {
+  font-size: 0.9rem;
+  color: var(--color-texto-mutado);
+  line-height: 1.5;
+}
+
+.opciones-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.opcion-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.cantidad-selector {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 1rem auto;
+}
+
+.btn-cantidad {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #e4e7eb;
+  background-color: var(--color-superficie);
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cantidad-numero {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.margin-top-auto {
+  margin-top: auto;
+}
+
+/* ==========================================================================
+   10. NUEVA PANTALLA: CARRITO / MI PEDIDO
+   ========================================================================== */
+.carrito-items-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.carrito-item {
+  background-color: var(--color-superficie);
+  border-radius: var(--radio-boton);
+  padding: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid #e4e7eb;
+}
+
+.carrito-item-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+
+.carrito-item-info {
+  flex: 1;
+}
+
+.carrito-item-info h5 {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.carrito-item-sub {
+  font-size: 0.8rem;
+  color: var(--color-texto-mutado);
+}
+
+.carrito-item-precio {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--color-marca);
+}
+
+.btn-eliminar {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+/* Resumen del Ticket */
+.resumen-pago {
+  background-color: var(--color-superficie);
+  padding: 1rem;
+  border-radius: var(--radio-tarjeta);
+  border: 1px solid #e4e7eb;
+}
+
+.resumen-fila {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.divisor {
+  border: none;
+  border-top: 1px dashed #e4e7eb;
+  margin: 0.75rem 0;
+}
+
+.total {
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.color-exito {
+  color: #2ed573;
+  font-weight: 700;
+}
+
+/* Métodos de Pago */
+.metodos-pago {
+  background-color: var(--color-superficie);
+  padding: 1rem;
+  border-radius: var(--radio-tarjeta);
+  border: 1px solid #e4e7eb;
+}
+
+.pagos-opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.pago-radio {
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   11. BARRA DE NAVEGACIÓN INFERIOR (Tab Bar)
+   ========================================================================== */
+.app-nav-inferior {
+  background-color: var(--color-superficie);
+  border-top: 1px solid #e4e7eb;
+  padding: 0.75rem 0;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.nav-link {
+  color: var(--color-texto-mutado);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav-link-activo {
+  color: var(--color-marca);
+}
+
+.nav-icono {
+  font-size: 1.3rem;
+}
+
+/* Badge flotante del carrito */
+.badge-contenedor {
+  position: relative;
+}
+
+.badge-contador {
+  position: absolute;
+  top: -5px;
+  right: -10px;
+  background-color: var(--color-secundario);
+  color: var(--color-texto);
+  font-size: 0.7rem;
+  font-weight: 800;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ==========================================================================
+   12. PANTALLA ADMINISTRACIÓN (Cocina)
+   ========================================================================== */
+.admin-filtros {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.chip-filtro {
+  background-color: var(--color-superficie);
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid #e4e7eb;
+  cursor: pointer;
+}
+
+.chip-filtro.activo {
+  background-color: var(--color-texto);
+  color: white;
+  border-color: var(--color-texto);
+}
+
+.lista-pedidos-admin {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card-pedido-admin {
+  background-color: var(--color-superficie);
+  border-radius: var(--radio-tarjeta);
+  border: 1px solid #e4e7eb;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+/* Indicadores visuales de estado lateral */
+.card-pedido-admin.estado-pendiente {
+  border-left: 5px solid var(--color-secundario); /* Amarillo: Esperando */
+}
+
+.card-pedido-admin.estado-progreso {
+  border-left: 5px solid #3498db; /* Azul: En cocina */
+}
+
+.pedido-admin-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px dashed #e4e7eb;
+  padding-bottom: 0.5rem;
+}
+
+.pedido-nro {
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.pedido-tiempo {
+  font-size: 0.8rem;
+  color: var(--color-texto-mutado);
+}
+
+.pedido-admin-detalle {
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.pedido-total {
+  margin-top: 0.25rem;
+  font-weight: 700;
+  color: var(--color-marca);
+}
+
+.pedido-admin-acciones {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-accion {
+  flex: 1;
+  padding: 0.5rem;
+  border: none;
+  border-radius: var(--radio-boton);
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.btn-aceptar {
+  background-color: #2ed573;
+  color: white;
+}
+
+.btn-cancelar {
+  background-color: #ff4757;
+  color: white;
+}
+
+.btn-entregar {
+  background-color: var(--color-texto);
+  color: white;
+}
